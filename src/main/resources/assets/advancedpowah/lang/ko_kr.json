@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "열 발전기 (퀀텀)",
   "block.advancedpowah.thermo_generator_voltaic": "열 발전기 (볼타익)",
   "block.advancedpowah.voltaic_crystal_block": "볼타익 크리스탈 블록",
+  "config.jade.plugin_advancedpowah.generation": "Advanced Powah! 발전량",
   "info.advancedpowah.hybrid_panel": "낮과 밤 모두 하늘이 보이는 곳에서 발전합니다",
   "info.advancedpowah.idle": "대기 중",
   "info.advancedpowah.lunar_panel": "밤에 하늘이 보이는 곳에서 발전합니다",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "퀀텀 크리스탈",
   "item.advancedpowah.crystal_voltaic": "볼타익 크리스탈",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "최대 발전량",
   "jei.advancedpowah.hybrid_panel": "하늘이 보이는 동안 낮과 밤 모두 에너지를 생산합니다. 날씨의 영향을 받지 않습니다. 태양광 패널처럼 아래쪽에서 연결합니다.",
   "jei.advancedpowah.lunar_panel": "하늘이 보이는 동안 밤에 에너지를 생산합니다. 태양광 패널처럼 아래쪽에서 연결합니다."
 }

@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "Termogenerator (Quantum)",
   "block.advancedpowah.thermo_generator_voltaic": "Termogenerator (Voltaic)",
   "block.advancedpowah.voltaic_crystal_block": "Voltaic-krystalblok",
+  "config.jade.plugin_advancedpowah.generation": "Advanced Powah!-produktion",
   "info.advancedpowah.hybrid_panel": "Producerer energi både dag og nat under åben himmel",
   "info.advancedpowah.idle": "Inaktiv",
   "info.advancedpowah.lunar_panel": "Producerer energi om natten under åben himmel",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "Quantum-krystal",
   "item.advancedpowah.crystal_voltaic": "Voltaic-krystal",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "Maks. produktion",
   "jei.advancedpowah.hybrid_panel": "Producerer energi både dag og nat, så længe det kan se himlen. Vejret har ingen betydning. Tilsluttes nedefra ligesom et solpanel.",
   "jei.advancedpowah.lunar_panel": "Producerer energi om natten, så længe det kan se himlen. Tilsluttes nedefra ligesom et solpanel."
 }

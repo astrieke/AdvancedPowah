@@ -30,6 +30,26 @@ CRYSTAL_BLOCK_HEAT = {"voltaic": 3500, "astral": 4500, "quantum": 5500}
 
 TIER_ORDER = ("voltaic", "astral", "quantum")
 
+JADE_LANG = {
+    "en_us": ("Max. generation", "Advanced Powah! generation"),
+    "de_de": ("Max. Erzeugung", "Advanced Powah!-Erzeugung"),
+    "ru_ru": ("Макс. выработка", "Выработка Advanced Powah!"),
+    "pt_br": ("Geração máx.", "Geração do Advanced Powah!"),
+    "es_es": ("Generación máx.", "Generación de Advanced Powah!"),
+    "fr_fr": ("Production max.", "Production d'Advanced Powah!"),
+    "ja_jp": ("最大発電量", "Advanced Powah! 発電量"),
+    "ko_kr": ("최대 발전량", "Advanced Powah! 발전량"),
+    "da_dk": ("Maks. produktion", "Advanced Powah!-produktion"),
+}
+
+def jade_lang(code, out):
+    max_gen, config = JADE_LANG[code]
+    out[f"jade.{MOD}.max_generation"] = max_gen
+    out[f"config.jade.plugin_{MOD}.generation"] = config
+
+LOOT_BLOCKS = ("energy_cell", "ender_cell", "energy_cable", "furnator", "magmator", "thermo_generator", "solar_panel",
+               "reactor", "energy_hopper", "energy_discharger")
+
 FIXED_KEYS = ("block.lunar_panel", "block.hybrid_panel", "info.lunar_panel", "info.hybrid_panel", "info.idle",
               "jei.lunar_panel", "jei.hybrid_panel")
 
@@ -504,6 +524,8 @@ def lang():
         de[f"block.{MOD}.player_transmitter_{tier}"] = f"Player Transmitter ({name_de})"
         de[f"block.{MOD}.energy_hopper_{tier}"] = f"Energy Hopper ({name_de})"
         de[f"block.{MOD}.energy_discharger_{tier}"] = f"Energy Discharger ({name_de})"
+    jade_lang("en_us", en)
+    jade_lang("de_de", de)
     write_json(ASSETS / "lang/en_us.json", dict(sorted(en.items())))
     write_json(ASSETS / "lang/de_de.json", dict(sorted(de.items())))
 
@@ -516,14 +538,15 @@ def lang():
             for key, text in zip(TIERED_KEYS, entry["tiered"], strict=True):
                 kind, name = key.split(".", 1)
                 out[f"{kind}.{MOD}.{name.format(tier=tier)}"] = text.format(t=tier_name)
+        jade_lang(code, out)
         write_json(ASSETS / f"lang/{code}.json", dict(sorted(out.items())))
 
-def shaped(name, pattern, key, result, count=1):
+def shaped(name, pattern, key, result, count=1, keep_energy=False):
     res = {"id": result}
     if count > 1:
         res = {"count": count, "id": result}
     write_json(DATA / MOD / "recipe/crafting" / f"{name}.json", {
-        "type": "minecraft:crafting_shaped",
+        "type": f"{MOD}:energy_shaped" if keep_energy else "minecraft:crafting_shaped",
         "category": "misc",
         "key": key,
         "pattern": pattern,
@@ -581,27 +604,27 @@ def recipes():
                {"b": crystal, "c": f"{ns}:capacitor_{prev}", "p": "powah:dielectric_paste"}, capacitor)
         shaped(f"battery_{tier}", ["oko", "iri", "oco"],
                {"c": f"{ns}:battery_{prev}", "i": capacitor, "k": crystal, "o": "powah:dielectric_paste",
-                "r": "#c:storage_blocks/redstone"}, f"{MOD}:battery_{tier}")
+                "r": "#c:storage_blocks/redstone"}, f"{MOD}:battery_{tier}", keep_energy=True)
         shaped(f"energy_cell_{tier}", ["bnb", "cdc", "bnb"],
-               {"b": crystal, "c": f"{ns}:energy_cell_{prev}", "d": casing, "n": capacitor}, f"{MOD}:energy_cell_{tier}")
+               {"b": crystal, "c": f"{ns}:energy_cell_{prev}", "d": casing, "n": capacitor}, f"{MOD}:energy_cell_{tier}", keep_energy=True)
         shaped(f"energy_cable_{tier}", ["ddd", "tct", "ddd"],
                {"c": capacitor, "d": "powah:dielectric_rod_horizontal", "t": f"{ns}:energy_cable_{prev}"},
                f"{MOD}:energy_cable_{tier}", 6)
         shaped(f"energy_cable_{tier}_2", ["ddd", "kck", "ddd"],
                {"c": capacitor, "d": "powah:dielectric_rod_horizontal", "k": crystal}, f"{MOD}:energy_cable_{tier}", 12)
         shaped(f"solar_panel_{tier}", ["ppp", "cdc", "eee"],
-               {"c": capacitor, "d": casing, "e": crystal, "p": f"{ns}:solar_panel_{prev}"}, f"{MOD}:solar_panel_{tier}")
+               {"c": capacitor, "d": casing, "e": crystal, "p": f"{ns}:solar_panel_{prev}"}, f"{MOD}:solar_panel_{tier}", keep_energy=True)
         shaped(f"thermo_generator_{tier}", ["igi", "cdc", "ptp"],
                {"c": capacitor, "d": casing, "g": crystal, "i": "powah:dielectric_paste",
-                "p": "powah:thermoelectric_plate", "t": f"{ns}:thermo_generator_{prev}"}, f"{MOD}:thermo_generator_{tier}")
+                "p": "powah:thermoelectric_plate", "t": f"{ns}:thermo_generator_{prev}"}, f"{MOD}:thermo_generator_{tier}", keep_energy=True)
         shaped(f"furnator_{tier}", ["ggg", "cdc", "gfg"],
-               {"c": capacitor, "d": casing, "f": f"{ns}:furnator_{prev}", "g": crystal}, f"{MOD}:furnator_{tier}")
+               {"c": capacitor, "d": casing, "f": f"{ns}:furnator_{prev}", "g": crystal}, f"{MOD}:furnator_{tier}", keep_energy=True)
         shaped(f"magmator_{tier}", ["ggg", "cdc", "gfg"],
-               {"c": capacitor, "d": casing, "f": f"{ns}:magmator_{prev}", "g": crystal}, f"{MOD}:magmator_{tier}")
+               {"c": capacitor, "d": casing, "f": f"{ns}:magmator_{prev}", "g": crystal}, f"{MOD}:magmator_{tier}", keep_energy=True)
 
         shaped(f"energizing_rod_{tier}", [" q ", "bcb", " h "],
                {"b": capacitor, "c": casing, "h": f"{ns}:energizing_rod_{prev}", "q": "#c:storage_blocks/quartz"},
-               f"{MOD}:energizing_rod_{tier}")
+               f"{MOD}:energizing_rod_{tier}", keep_energy=True)
         shaped(f"ender_cell_{tier}", ["oio", "ici", "oio"],
                {"c": "powah:ender_core", "i": crystal, "o": "#c:obsidians/normal"}, f"{MOD}:ender_cell_{tier}")
 
@@ -611,12 +634,12 @@ def recipes():
         shapeless(f"ender_gate_{tier}_2", [f"{MOD}:ender_gate_{tier}"], f"{MOD}:ender_gate_{tier}")
         shaped(f"player_transmitter_{tier}", [" p ", "ici", " r "],
                {"c": casing, "i": capacitor, "p": f"{ns}:player_transmitter_{prev}", "r": "powah:dielectric_rod"},
-               f"{MOD}:player_transmitter_{tier}")
+               f"{MOD}:player_transmitter_{tier}", keep_energy=True)
         shaped(f"reactor_{tier}", ["rlr", "lul", "rlr"],
                {"l": capacitor, "r": f"{ns}:reactor_{prev}", "u": "powah:uraninite"}, f"{MOD}:reactor_{tier}", 4)
         shaped(f"energy_hopper_{tier}", ["ppp", "cdc", "php"],
                {"c": capacitor, "d": casing, "h": f"{ns}:energy_hopper_{prev}", "p": "powah:dielectric_paste"},
-               f"{MOD}:energy_hopper_{tier}")
+               f"{MOD}:energy_hopper_{tier}", keep_energy=True)
         shaped(f"energy_discharger_{tier}", ["pcp", "pdp", "pcp"],
                {"c": capacitor, "d": casing, "p": "powah:dielectric_paste"}, f"{MOD}:energy_discharger_{tier}")
 
@@ -671,6 +694,23 @@ def loot_tables():
             }],
         })
 
+def block_loot(name):
+    write_json(DATA / MOD / "loot_table/blocks" / f"{name}.json", {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+    })
+
+def machine_loot_tables():
+    for block in LOOT_BLOCKS:
+        for tier in TIERS:
+            block_loot(f"{block}_{tier}")
+    block_loot("lunar_panel")
+    block_loot("hybrid_panel")
+
 def data_maps():
 
     maps = DATA / "powah/data_maps"
@@ -710,6 +750,7 @@ def main():
     recipes()
     tags()
     loot_tables()
+    machine_loot_tables()
     data_maps()
     print("fertig:", sum(1 for p in RES.rglob("*") if p.is_file()), "Dateien in", RES)
 

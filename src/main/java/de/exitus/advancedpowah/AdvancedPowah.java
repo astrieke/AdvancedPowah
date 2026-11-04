@@ -4,6 +4,7 @@ import de.exitus.advancedpowah.registry.ModBlockEntities;
 import de.exitus.advancedpowah.registry.ModBlocks;
 import de.exitus.advancedpowah.registry.ModItems;
 import de.exitus.advancedpowah.registry.ModMenus;
+import de.exitus.advancedpowah.registry.ModRecipes;
 import de.exitus.advancedpowah.registry.ModTabs;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -33,6 +34,7 @@ public class AdvancedPowah {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
+        ModRecipes.SERIALIZERS.register(modEventBus);
 
         modEventBus.addListener(BlockEntityTypeAddBlocksEvent.class, this::addBlocksToPowahBlockEntities);
         modEventBus.addListener(RegisterCapabilitiesEvent.class, this::registerCapabilities);

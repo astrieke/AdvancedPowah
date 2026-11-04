@@ -74,6 +74,11 @@ dependencies {
 
     compileOnly "mezz.jei:jei-${project.jei_minecraft_version}-neoforge-api:${project.jei_version}"
     runtimeOnly "mezz.jei:jei-${project.jei_minecraft_version}-neoforge:${project.jei_version}"
+
+    compileOnly "curse.maven:jade-324717:${project.jade_curseforge_file}"
+    if (project.jade_in_dev.toBoolean()) {
+        runtimeOnly "curse.maven:jade-324717:${project.jade_curseforge_file}"
+    }
 }
 
 processResources {

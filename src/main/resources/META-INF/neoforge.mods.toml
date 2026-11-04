@@ -1,15 +1,18 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/astrieke/AdvancedPowah/issues"
 
 [[mods]]
 modId="advancedpowah"
 version="${mod_version}"
 displayName="Advanced Powah!"
+displayURL="https://github.com/astrieke/AdvancedPowah"
 authors="Exitus"
 description='''
 Addon for Powah! (Rearchitected): three new tiers above Nitro (Voltaic, Astral, Quantum)
-for every tiered Powah block and item, plus a Lunar Panel that generates energy at night.
+for every tiered Powah block and item, a Lunar Panel and a Hybrid Panel. Stored energy is kept when crafting the next tier.
+Jade support and guidebook pages.
 
 Requires Cloth Config, GuideME! and Powah! (Rearchitected).
 '''
@@ -61,3 +64,10 @@ Requires Cloth Config, GuideME! and Powah! (Rearchitected).
     versionRange="*"
     ordering="NONE"
     side="CLIENT"
+
+[[dependencies.advancedpowah]]
+    modId="jade"
+    type="optional"
+    versionRange="*"
+    ordering="NONE"
+    side="BOTH"

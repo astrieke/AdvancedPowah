@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "熱発電機 (クアンタム)",
   "block.advancedpowah.thermo_generator_voltaic": "熱発電機 (ボルタイック)",
   "block.advancedpowah.voltaic_crystal_block": "ボルタイッククリスタルブロック",
+  "config.jade.plugin_advancedpowah.generation": "Advanced Powah! 発電量",
   "info.advancedpowah.hybrid_panel": "昼も夜も、空が見える場所で発電する",
   "info.advancedpowah.idle": "待機中",
   "info.advancedpowah.lunar_panel": "夜間、空が見える場所で発電する",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "クアンタムクリスタル",
   "item.advancedpowah.crystal_voltaic": "ボルタイッククリスタル",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "最大発電量",
   "jei.advancedpowah.hybrid_panel": "空が見えている間、昼も夜も発電します。天候の影響は受けません。ソーラーパネルと同じく下面から接続します。",
   "jei.advancedpowah.lunar_panel": "空が見えている間、夜に発電します。ソーラーパネルと同じく下面から接続します。"
 }

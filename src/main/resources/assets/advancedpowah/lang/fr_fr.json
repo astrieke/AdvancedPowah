@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "Thermogénérateur (Quantum)",
   "block.advancedpowah.thermo_generator_voltaic": "Thermogénérateur (Voltaic)",
   "block.advancedpowah.voltaic_crystal_block": "Bloc de cristal Voltaic",
+  "config.jade.plugin_advancedpowah.generation": "Production d'Advanced Powah!",
   "info.advancedpowah.hybrid_panel": "Produit de l'énergie de jour comme de nuit à ciel ouvert",
   "info.advancedpowah.idle": "Inactif",
   "info.advancedpowah.lunar_panel": "Produit de l'énergie la nuit à ciel ouvert",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "Cristal Quantum",
   "item.advancedpowah.crystal_voltaic": "Cristal Voltaic",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "Production max.",
   "jei.advancedpowah.hybrid_panel": "Produit de l'énergie de jour comme de nuit tant qu'il voit le ciel. La météo n'a aucune influence. Se raccorde par le dessous, comme un panneau solaire.",
   "jei.advancedpowah.lunar_panel": "Produit de l'énergie la nuit tant qu'il voit le ciel. Se raccorde par le dessous, comme un panneau solaire."
 }

@@ -38,6 +38,6 @@ public class LunarPanelBlockEntity extends MachineBlockEntity {
 
     @Override
     public boolean isEnergyPresent(@Nullable Direction side) {
-        return Direction.DOWN.equals(side);
+        return side == null || Direction.DOWN.equals(side);
     }
 }

@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "Gerador Térmico (Quantum)",
   "block.advancedpowah.thermo_generator_voltaic": "Gerador Térmico (Voltaic)",
   "block.advancedpowah.voltaic_crystal_block": "Bloco de Cristal Voltaic",
+  "config.jade.plugin_advancedpowah.generation": "Geração do Advanced Powah!",
   "info.advancedpowah.hybrid_panel": "Gera energia de dia e de noite sob céu aberto",
   "info.advancedpowah.idle": "Inativo",
   "info.advancedpowah.lunar_panel": "Gera energia à noite sob céu aberto",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "Cristal Quantum",
   "item.advancedpowah.crystal_voltaic": "Cristal Voltaic",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "Geração máx.",
   "jei.advancedpowah.hybrid_panel": "Gera energia de dia e de noite enquanto consegue ver o céu. O clima não importa. Conecte por baixo, como um Painel Solar.",
   "jei.advancedpowah.lunar_panel": "Gera energia à noite enquanto consegue ver o céu. Conecte por baixo, como um Painel Solar."
 }

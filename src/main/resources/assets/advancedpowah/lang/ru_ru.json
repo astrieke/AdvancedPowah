@@ -43,6 +43,7 @@
   "block.advancedpowah.thermo_generator_quantum": "Термогенератор (Квантум)",
   "block.advancedpowah.thermo_generator_voltaic": "Термогенератор (Вольтаик)",
   "block.advancedpowah.voltaic_crystal_block": "Блок Вольтаик-кристаллов",
+  "config.jade.plugin_advancedpowah.generation": "Выработка Advanced Powah!",
   "info.advancedpowah.hybrid_panel": "Вырабатывает энергию днём и ночью под открытым небом",
   "info.advancedpowah.idle": "Простаивает",
   "info.advancedpowah.lunar_panel": "Вырабатывает энергию ночью под открытым небом",
@@ -56,6 +57,7 @@
   "item.advancedpowah.crystal_quantum": "Квантум-кристалл",
   "item.advancedpowah.crystal_voltaic": "Вольтаик-кристалл",
   "itemGroup.advancedpowah.tab": "Advanced Powah!",
+  "jade.advancedpowah.max_generation": "Макс. выработка",
   "jei.advancedpowah.hybrid_panel": "Вырабатывает энергию днём и ночью, пока видит небо. Погода не влияет. Подключается снизу, как солнечная панель.",
   "jei.advancedpowah.lunar_panel": "Вырабатывает энергию ночью, пока видит небо. Подключается снизу, как солнечная панель."
 }
