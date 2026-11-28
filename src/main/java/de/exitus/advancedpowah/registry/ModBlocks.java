@@ -18,6 +18,9 @@ import de.exitus.advancedpowah.block.AdvancedPlayerTransmitterBlock;
 import de.exitus.advancedpowah.block.AdvancedReactorBlock;
 import de.exitus.advancedpowah.block.AdvancedSolarBlock;
 import de.exitus.advancedpowah.block.AdvancedThermoBlock;
+import de.exitus.advancedpowah.generator.BioGeneratorBlock;
+import de.exitus.advancedpowah.generator.GeneratorTier;
+import de.exitus.advancedpowah.generator.HydroGeneratorBlock;
 import de.exitus.advancedpowah.machine.MachineBlock;
 import de.exitus.advancedpowah.machine.MachineType;
 import java.util.EnumMap;
@@ -26,6 +29,7 @@ import java.util.function.BiFunction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.lib.block.PowahBaseBlock;
@@ -67,6 +71,12 @@ public final class ModBlocks {
     public static final DeferredBlock<MachineBlock> HYBRID_PANEL = BLOCKS.registerBlock("hybrid_panel",
             props -> new MachineBlock(metalNoSolid(props, 2.0f, 20.0f), MachineType.HYBRID_PANEL));
 
+    public static final Map<GeneratorTier, DeferredBlock<BioGeneratorBlock>> BIO_GENERATOR = generators("bio_generator",
+            (tier, props) -> new BioGeneratorBlock(metalNoSolid(props, 2.0f, 20.0f)
+                    .lightLevel(state -> state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT) ? 4 : 0), tier));
+    public static final Map<GeneratorTier, DeferredBlock<HydroGeneratorBlock>> HYDRO_GENERATOR = generators("hydro_generator",
+            (tier, props) -> new HydroGeneratorBlock(metalNoSolid(props, 2.0f, 20.0f), tier));
+
     static {
         for (AdvancedTier tier : AdvancedTier.values()) {
             CRYSTAL_BLOCK.put(tier, BLOCKS.registerBlock(tier.id() + "_crystal_block", props -> new Block(metal(props, 2.0f, 20.0f))));
@@ -88,6 +98,16 @@ public final class ModBlocks {
     }
 
     private ModBlocks() {
+    }
+
+    private static <B extends Block> Map<GeneratorTier, DeferredBlock<B>> generators(String name,
+            BiFunction<GeneratorTier, BlockBehaviour.Properties, B> factory) {
+        Map<GeneratorTier, DeferredBlock<B>> map = new EnumMap<>(GeneratorTier.class);
+        for (GeneratorTier tier : GeneratorTier.values()) {
+            DeferredBlock<B> block = BLOCKS.registerBlock(name + "_" + tier.id(), props -> factory.apply(tier, props));
+            map.put(tier, block);
+        }
+        return map;
     }
 
     private static <B extends Block> Map<AdvancedTier, DeferredBlock<B>> tiered(String name,

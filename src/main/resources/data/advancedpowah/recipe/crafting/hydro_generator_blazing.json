@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "powah:crystal_blazing",
+    "c": "powah:capacitor_blazing",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:hydro_generator_hardened"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:hydro_generator_blazing"
+  }
+}

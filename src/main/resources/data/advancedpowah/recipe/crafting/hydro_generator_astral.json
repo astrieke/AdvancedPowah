@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "advancedpowah:crystal_astral",
+    "c": "advancedpowah:capacitor_astral",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:hydro_generator_voltaic"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:hydro_generator_astral"
+  }
+}

@@ -12,7 +12,6 @@ Reaktor, Player Transmitter, Energy Hopper und Energy Discharger.
 
 | | Nitro (Powah) | Voltaic | Astral | Quantum |
 |---|---|---|---|---|
-| `scale` / `passive_scale` | 2.000 / 100 | 10.000 / 250 | 50.000 / 600 | 200.000 / 1.500 |
 | Energiezelle, Batterie, Hopper, Transmitter: Kapazität | 2 Mrd. FE | 10 Mrd. | 50 Mrd. | 200 Mrd. |
 | Energiezelle, Ender-Zelle, Hopper, Transmitter: Transfer | 2 Mio. FE/t | 10 Mio. | 50 Mio. | 200 Mio. |
 | Kabel, Ender-Gate; Laderate von Hopper und Transmitter | 1 Mio. FE/t | 5 Mio. | 25 Mio. | 100 Mio. |
@@ -23,7 +22,6 @@ Reaktor, Player Transmitter, Energy Hopper und Energy Discharger.
 | Reaktor: Erzeugung | 500.000 FE/t | 2,5 Mio. | 12,5 Mio. | 50 Mio. |
 | Reaktor: Puffer / Transfer | 500 Mio. FE / 2 Mio. FE/t | 2,5 Mrd. / 10 Mio. | 12,5 Mrd. / 50 Mio. | 50 Mrd. / 200 Mio. |
 | Reaktor: Brennstoffverbrauch | 1× | 2× | 4× | 8× |
-
 
 Die Kristalle entstehen in der Energizing Orb:
 
@@ -39,6 +37,25 @@ Die Kristalle entstehen in der Energizing Orb:
 
 Beide werden von unten angeschlossen.
 
+### Energie bleibt beim Aufrüsten erhalten
+
+Wer eine Energiezelle, Batterie oder einen Generator der nächsten Stufe herstellt, behält die Energie der verbrauchten
+niedrigeren Stufe (bis zur neuen Kapazität).
+
+### Guidebook
+
+Powahs Guidebook hat eine eigene Kategorie „Advanced Powah!“ (Deutsch und Englisch) mit allen Stufen, Werten und Rezepten.
+
+### Neue Generatoren in allen 10 Stufen
+
+Bio- und Hydro-Generator gibt es von Starter bis Quantum. Höhere Stufen werden aus der vorherigen hergestellt
+und übernehmen deren gespeicherte Energie.
+
+- **Bio-Generator**: verbrennt Pflanzenmaterial (Ernte, Samen, Setzlinge, Laub, Blumen, Seetang, Kürbisse, Heuballen
+  u. a.). Leistung wie ein Furnator derselben Stufe.
+- **Hydro-Generator**: erzeugt Energie aus fließendem Wasser an seinen vier Seiten, Tag und Nacht. Jede Seite mit
+  fließendem Wasser bringt ein Viertel der vollen Leistung (1,5× Solarpanel derselben Stufe).
+
 ### Kompatibilität
 
 - Alle Blöcke sprechen die normale NeoForge-Energie (FE) und funktionieren mit jeder Mod, die FE kann.
@@ -49,6 +66,8 @@ Beide werden von unten angeschlossen.
 - **Tags**: Die Kristalle stehen in `c:gems`, die Kristallblöcke in `c:storage_blocks`, alle Stufen-Blöcke auch als
   Item in Powahs Tags (`powah:energy_cells` usw.). Die eigenen Rezepte nehmen Lapis-, Redstone- und Goldblöcke sowie
   Obsidian über die `c:`-Tags an.
+- **Jade**: zeigt gespeicherte Energie und bei Generatoren die aktuelle bzw. maximale Erzeugung.
+- Maschinen droppen bei Explosionen als Item (die gespeicherte Energie geht dabei verloren).
 - **Applied Energistics 2** (nur wenn installiert): Die Energizing Orb lädt Certus-Quarz auf (10.000 FE) und stellt
   aus geladenem Certus-Quarz, Redstone und Netherquarz zwei Fluix-Kristalle her (30.000 FE).
 - **Mekanism**: Uran, Plutonium-, Polonium- und Antimaterie-Pellets sind Reaktor-Brennstoff, überhitztes Natrium ist
@@ -70,7 +89,6 @@ reaktor, Player Transmitter, Energy Hopper og Energy Discharger.
 
 | | Nitro (Powah) | Voltaic | Astral | Quantum |
 |---|---|---|---|---|
-| `scale` / `passive_scale` | 2.000 / 100 | 10.000 / 250 | 50.000 / 600 | 200.000 / 1.500 |
 | Energicelle, batteri, Hopper, Transmitter: kapacitet | 2 mia. FE | 10 mia. | 50 mia. | 200 mia. |
 | Energicelle, Ender-celle, Hopper, Transmitter: overførsel | 2 mio. FE/t | 10 mio. | 50 mio. | 200 mio. |
 | Kabel, Ender Gate; opladningshastighed for Hopper og Transmitter | 1 mio. FE/t | 5 mio. | 25 mio. | 100 mio. |
@@ -81,7 +99,6 @@ reaktor, Player Transmitter, Energy Hopper og Energy Discharger.
 | Reaktor: produktion | 500.000 FE/t | 2,5 mio. | 12,5 mio. | 50 mio. |
 | Reaktor: buffer / overførsel | 500 mio. FE / 2 mio. FE/t | 2,5 mia. / 10 mio. | 12,5 mia. / 50 mio. | 50 mia. / 200 mio. |
 | Reaktor: brændselsforbrug | 1× | 2× | 4× | 8× |
-
 
 Krystallerne fremstilles i Energizing Orb:
 
@@ -97,6 +114,25 @@ Krystallerne fremstilles i Energizing Orb:
 
 Begge tilsluttes nedefra.
 
+### Energien bevares ved opgradering
+
+Når man fremstiller en energicelle, et batteri eller en generator på næste niveau, beholdes energien fra de brugte
+enheder på det lavere niveau (op til den nye kapacitet).
+
+### Guidebog
+
+Powahs guidebog har en egen kategori "Advanced Powah!" (tysk og engelsk) med alle niveauer, værdier og opskrifter.
+
+### Nye generatorer på alle 10 niveauer
+
+Bio- og vandgeneratoren findes fra Starter til Quantum. Højere niveauer fremstilles af det forrige og beholder
+dets lagrede energi.
+
+- **Biogenerator**: brænder plantemateriale (afgrøder, frø, skud, blade, blomster, tang, græskar, høballer m.m.).
+  Ydelse som en Furnator på samme niveau.
+- **Vandgenerator**: producerer energi fra strømmende vand ved sine fire sider, dag og nat. Hver side med strømmende
+  vand giver en fjerdedel af den fulde ydelse (1,5× solpanel på samme niveau).
+
 ### Kompatibilitet
 
 - Alle blokke bruger den almindelige NeoForge-energi (FE) og fungerer med alle mods, der understøtter FE.
@@ -107,6 +143,8 @@ Begge tilsluttes nedefra.
 - **Tags**: Krystallerne står i `c:gems`, krystalblokkene i `c:storage_blocks`, og alle niveau-blokke findes også som
   item i Powahs tags (`powah:energy_cells` osv.). De egne opskrifter accepterer lapis-, redstone- og guldblokke samt
   obsidian via `c:`-tags.
+- **Jade**: viser lagret energi og for generatorer den aktuelle eller maksimale produktion.
+- Maskiner droppes som item ved eksplosioner (den lagrede energi går tabt).
 - **Applied Energistics 2** (kun hvis installeret): Energizing Orb oplader certuskvarts (10.000 FE) og fremstiller
   to Fluix-krystaller af opladet certuskvarts, redstone og netherkvarts (30.000 FE).
 - **Mekanism**: Uran samt plutonium-, polonium- og antistof-pellets er reaktorbrændsel, overophedet natrium er

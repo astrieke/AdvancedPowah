@@ -1,0 +1,6 @@
+{
+  "parent": "advancedpowah:block/hydro_generator",
+  "textures": {
+    "ov": "advancedpowah:block/voltaic_ov"
+  }
+}

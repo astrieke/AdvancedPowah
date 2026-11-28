@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "advancedpowah:block/hydro_generator_starter"
+    },
+    "facing=east": {
+      "model": "advancedpowah:block/hydro_generator_starter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "advancedpowah:block/hydro_generator_starter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "advancedpowah:block/hydro_generator_starter",
+      "y": 270
+    }
+  }
+}

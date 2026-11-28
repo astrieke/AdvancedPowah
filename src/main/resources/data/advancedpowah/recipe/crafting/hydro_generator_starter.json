@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "w": "minecraft:water_bucket",
+    "c": "powah:capacitor_basic_tiny",
+    "d": "powah:dielectric_casing",
+    "p": "powah:dielectric_paste",
+    "t": "minecraft:piston"
+  },
+  "pattern": [
+    "iwi",
+    "cdc",
+    "ptp"
+  ],
+  "result": {
+    "id": "advancedpowah:hydro_generator_starter"
+  }
+}

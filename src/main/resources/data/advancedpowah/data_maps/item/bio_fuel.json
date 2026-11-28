@@ -1,0 +1,76 @@
+{
+  "values": {
+    "#c:crops": {
+      "energy": 4000
+    },
+    "#c:seeds": {
+      "energy": 1500
+    },
+    "#minecraft:saplings": {
+      "energy": 6000
+    },
+    "#minecraft:leaves": {
+      "energy": 2000
+    },
+    "#minecraft:flowers": {
+      "energy": 3000
+    },
+    "minecraft:kelp": {
+      "energy": 2000
+    },
+    "minecraft:dried_kelp": {
+      "energy": 2500
+    },
+    "minecraft:dried_kelp_block": {
+      "energy": 25000
+    },
+    "minecraft:sugar_cane": {
+      "energy": 3000
+    },
+    "minecraft:cactus": {
+      "energy": 3000
+    },
+    "minecraft:bamboo": {
+      "energy": 1000
+    },
+    "minecraft:vine": {
+      "energy": 1500
+    },
+    "minecraft:melon_slice": {
+      "energy": 1500
+    },
+    "minecraft:melon": {
+      "energy": 12000
+    },
+    "minecraft:pumpkin": {
+      "energy": 10000
+    },
+    "minecraft:apple": {
+      "energy": 3000
+    },
+    "minecraft:sweet_berries": {
+      "energy": 1500
+    },
+    "minecraft:glow_berries": {
+      "energy": 1500
+    },
+    "minecraft:hay_block": {
+      "energy": 40000
+    },
+    "minecraft:wheat": {
+      "energy": 4000
+    },
+    "minecraft:carrot": {
+      "energy": 4000
+    },
+    "minecraft:potato": {
+      "energy": 4000
+    },
+    "minecraft:beetroot": {
+      "energy": 4000
+    },
+    "minecraft:nether_wart": {
+      "energy": 4000
+    }
+  }
+}

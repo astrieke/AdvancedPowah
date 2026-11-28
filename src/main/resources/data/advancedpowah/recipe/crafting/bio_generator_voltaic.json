@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "advancedpowah:crystal_voltaic",
+    "c": "advancedpowah:capacitor_voltaic",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:bio_generator_nitro"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:bio_generator_voltaic"
+  }
+}

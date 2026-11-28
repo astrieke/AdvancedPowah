@@ -91,5 +91,5 @@ Furnator, Magmator, Thermogenerator, Solarpanel und Reaktor in den neuen Stufen.
 <RecipesFor id="advancedpowah:reactor_quantum" />
 </Row>
 
-Höhere Reaktor-Stufen verbrauchen außerdem mehr Brennstoff als ein Nitro-Reaktor: Voltaic 2×, Astral 4×, Quantum 8× (einstellbar über `reactor_fuel_multiplier`). Das Reaktor-Fenster zeigt weiterhin Powahs Grundverbrauch an.
+Höhere Reaktor-Stufen verbrauchen außerdem mehr Brennstoff als ein Nitro-Reaktor: Voltaic 2×, Astral 4×, Quantum 8×. Das Reaktor-Fenster zeigt weiterhin Powahs Grundverbrauch an.
 

@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import colorsys
 import json
 import shutil
@@ -7,6 +5,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+import generator_art
 
 MOD = "advancedpowah"
 ROOT = Path(__file__).resolve().parent.parent
@@ -160,6 +160,205 @@ EXTRA_LANGS = {
                    "Energy Discharger ({t})"),
     },
 }
+
+POWAH_TIERS = ("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro")
+GEN_TIERS = POWAH_TIERS + TIER_ORDER
+
+POWAH_TIER_NAMES = {
+    "en": ("Starter", "Basic", "Hardened", "Blazing", "Niotic", "Spirited", "Nitro"),
+    "ru_ru": ("Начальный", "Основной", "Усиленный", "Пламенный", "Ниотиевый", "Резонансный", "Нитро"),
+    "pt_br": ("Inicial", "Básico", "Endurecido", "Flamejante", "Niótico", "Vibrante", "Nitro"),
+    "fr_fr": ("Starter", "Basique", "Durcie", "Flamboyante", "Niotique", "Fougueuse", "Nitro"),
+    "ja_jp": ("スターター", "ベーシック", "ハーデンド", "ブレイジング", "ニオティック", "スピリテッド", "ニトロ"),
+}
+
+GENERATOR_LANG = {
+    "en_us": ("Bio Generator ({t})", "Hydro Generator ({t})",
+              "Burns plants, crops and saplings",
+              "Generates from flowing water on its sides",
+              "Burns plant matter such as crops, seeds, saplings, leaves, flowers, kelp, sugar cane, cactus, bamboo, melons and pumpkins. Hay bales and dried kelp blocks last longest.",
+              "Generates energy from flowing water next to its four sides. Each side with flowing (not still) water gives a quarter of the full output. Works day and night.",
+              "Biomass", "Flowing water: %s/%s"),
+    "de_de": ("Bio-Generator ({t})", "Hydro-Generator ({t})",
+              "Verbrennt Pflanzen, Ernte und Setzlinge",
+              "Erzeugt Energie aus fließendem Wasser an den Seiten",
+              "Verbrennt Pflanzenmaterial wie Ernte, Samen, Setzlinge, Laub, Blumen, Seetang, Zuckerrohr, Kakteen, Bambus, Melonen und Kürbisse. Heuballen und getrocknete Seetangblöcke halten am längsten.",
+              "Erzeugt Energie aus fließendem Wasser an seinen vier Seiten. Jede Seite mit fließendem (nicht stehendem) Wasser bringt ein Viertel der vollen Leistung. Funktioniert Tag und Nacht.",
+              "Biomasse", "Fließendes Wasser: %s/%s"),
+    "ru_ru": ("Биогенератор ({t})", "Гидрогенератор ({t})",
+              "Сжигает растения, урожай и саженцы",
+              "Вырабатывает энергию из текущей воды по бокам",
+              "Сжигает растительные материалы: урожай, семена, саженцы, листву, цветы, ламинарию, сахарный тростник, кактусы, бамбук, арбузы и тыквы. Дольше всего горят снопы сена и блоки сушёной ламинарии.",
+              "Вырабатывает энергию из текущей воды у своих четырёх сторон. Каждая сторона с текущей (не стоячей) водой даёт четверть полной мощности. Работает днём и ночью.",
+              "Биомасса", "Текущая вода: %s/%s"),
+    "pt_br": ("Gerador Biológico ({t})", "Gerador Hidrelétrico ({t})",
+              "Queima plantas, colheitas e mudas",
+              "Gera energia com água corrente nas laterais",
+              "Queima material vegetal como colheitas, sementes, mudas, folhas, flores, algas, cana-de-açúcar, cactos, bambu, melancias e abóboras. Fardos de feno e blocos de alga seca duram mais.",
+              "Gera energia com água corrente junto às suas quatro laterais. Cada lateral com água corrente (não parada) fornece um quarto da produção total. Funciona de dia e de noite.",
+              "Biomassa", "Água corrente: %s/%s"),
+    "es_es": ("Generador biológico ({t})", "Generador hidráulico ({t})",
+              "Quema plantas, cultivos y brotes",
+              "Genera energía con agua que fluye a sus lados",
+              "Quema materia vegetal como cultivos, semillas, brotes, hojas, flores, algas, caña de azúcar, cactus, bambú, sandías y calabazas. Las balas de heno y los bloques de algas secas duran más.",
+              "Genera energía con agua que fluye junto a sus cuatro lados. Cada lado con agua en movimiento (no quieta) aporta un cuarto de la producción total. Funciona de día y de noche.",
+              "Biomasa", "Agua en movimiento: %s/%s"),
+    "fr_fr": ("Générateur bio ({t})", "Générateur hydraulique ({t})",
+              "Brûle des plantes, récoltes et pousses",
+              "Produit de l'énergie avec l'eau courante sur ses côtés",
+              "Brûle de la matière végétale : récoltes, graines, pousses, feuilles, fleurs, algues, canne à sucre, cactus, bambou, pastèques et citrouilles. Les bottes de foin et les blocs d'algues séchées durent le plus longtemps.",
+              "Produit de l'énergie avec l'eau courante le long de ses quatre côtés. Chaque côté avec de l'eau courante (pas stagnante) fournit un quart de la production totale. Fonctionne de jour comme de nuit.",
+              "Biomasse", "Eau courante : %s/%s"),
+    "ja_jp": ("バイオジェネレーター ({t})", "水力発電機 ({t})",
+              "植物、作物、苗木を燃やす",
+              "側面の流れる水から発電する",
+              "作物、種、苗木、葉、花、コンブ、サトウキビ、サボテン、竹、スイカ、カボチャなどの植物を燃料にします。干し草の俵と乾燥したコンブブロックが最も長持ちします。",
+              "四方の側面に隣接する流れる水から発電します。流れる水（静止した水ではない）がある側面ごとに最大出力の4分の1を生み出します。昼も夜も動作します。",
+              "バイオマス", "流れる水: %s/%s"),
+    "ko_kr": ("바이오 발전기 ({t})", "수력 발전기 ({t})",
+              "식물, 작물, 묘목을 태웁니다",
+              "옆면의 흐르는 물로 발전합니다",
+              "작물, 씨앗, 묘목, 잎, 꽃, 켈프, 사탕수수, 선인장, 대나무, 수박, 호박 같은 식물을 태웁니다. 건초 더미와 말린 켈프 블록이 가장 오래 탑니다.",
+              "네 옆면에 맞닿은 흐르는 물로 발전합니다. 흐르는(고여 있지 않은) 물이 있는 옆면마다 최대 출력의 4분의 1을 냅니다. 낮과 밤 모두 작동합니다.",
+              "바이오매스", "흐르는 물: %s/%s"),
+    "da_dk": ("Biogenerator ({t})", "Vandgenerator ({t})",
+              "Brænder planter, afgrøder og skud",
+              "Producerer energi fra strømmende vand ved siderne",
+              "Brænder plantemateriale som afgrøder, frø, skud, blade, blomster, tang, sukkerrør, kaktusser, bambus, meloner og græskar. Høballer og blokke af tørret tang holder længst.",
+              "Producerer energi fra strømmende vand ved sine fire sider. Hver side med strømmende (ikke stillestående) vand giver en fjerdedel af den fulde ydelse. Virker både dag og nat.",
+              "Biomasse", "Strømmende vand: %s/%s"),
+}
+
+BIO_FUEL_JEI_LANG = {
+    "en_us": ("Bio Generator Fuel", "%s FE/t for %s"),
+    "de_de": ("Bio-Generator-Brennstoff", "%s FE/t für %s"),
+    "ru_ru": ("Топливо биогенератора", "%s FE/t в течение %s"),
+    "pt_br": ("Combustível do biogerador", "%s FE/t por %s"),
+    "es_es": ("Combustible del biogenerador", "%s FE/t durante %s"),
+    "fr_fr": ("Combustible du biogénérateur", "%s FE/t pendant %s"),
+    "ja_jp": ("バイオ発電機の燃料", "%s FE/t で %s"),
+    "ko_kr": ("바이오 발전기 연료", "%s FE/t, %s 동안"),
+    "da_dk": ("Brændsel til biogenerator", "%s FE/t i %s"),
+}
+
+def generator_lang(code, out, our_tier_names):
+    bio, hydro, bio_info, hydro_info, bio_jei, hydro_jei, biomass, sides = GENERATOR_LANG[code]
+    powah_names = POWAH_TIER_NAMES.get(code, POWAH_TIER_NAMES["en"])
+    for tier, name in zip(GEN_TIERS, tuple(powah_names) + tuple(our_tier_names), strict=True):
+        out[f"block.{MOD}.bio_generator_{tier}"] = bio.format(t=name)
+        out[f"block.{MOD}.hydro_generator_{tier}"] = hydro.format(t=name)
+    out[f"info.{MOD}.bio_generator"] = bio_info
+    out[f"info.{MOD}.hydro_generator"] = hydro_info
+    out[f"jei.{MOD}.bio_generator"] = bio_jei
+    out[f"jei.{MOD}.hydro_generator"] = hydro_jei
+    out[f"info.{MOD}.biomass"] = biomass
+    out[f"info.{MOD}.flowing_sides"] = sides
+    category, line = BIO_FUEL_JEI_LANG[code]
+    out[f"jei.{MOD}.category.bio_fuel"] = category
+    out[f"jei.{MOD}.bio_fuel.energy"] = "%s FE"
+    out[f"jei.{MOD}.bio_fuel.line"] = line
+
+def ov_texture(tier):
+    return f"powah:block/{tier}_ov" if tier in POWAH_TIERS else f"{MOD}:block/{tier}_ov"
+
+def generator_textures():
+    generator_art.build(ASSETS / "textures/block", ASSETS / "models/block")
+
+def facing_state(name):
+    blockstate(name, {"variants": {
+        "facing=north": {"model": f"{MOD}:block/{name}"},
+        "facing=east": {"model": f"{MOD}:block/{name}", "y": 90},
+        "facing=south": {"model": f"{MOD}:block/{name}", "y": 180},
+        "facing=west": {"model": f"{MOD}:block/{name}", "y": 270},
+    }})
+
+def lit_facing_state(name):
+    variants = {}
+    for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for lit in ("false", "true"):
+            model = f"{MOD}:block/{name}_lit" if lit == "true" else f"{MOD}:block/{name}"
+            variant = {"model": model}
+            if rot:
+                variant["y"] = rot
+            variants[f"facing={facing},lit={lit}"] = variant
+    blockstate(name, {"variants": variants})
+
+def generator_models():
+    for tier in GEN_TIERS:
+        for kind in ("bio_generator", "hydro_generator"):
+            name = f"{kind}_{tier}"
+            block_model(name, f"{MOD}:block/{kind}", {"ov": ov_texture(tier)})
+            if kind == "bio_generator":
+                block_model(f"{name}_lit", f"{MOD}:block/{kind}_lit", {"ov": ov_texture(tier)})
+                lit_facing_state(name)
+            else:
+                facing_state(name)
+            item_def(name, f"{MOD}:block/{name}")
+
+GEN_MATERIALS = {
+    "basic": ("minecraft:iron_ingot", "powah:capacitor_basic"),
+    "hardened": ("powah:steel_energized", "powah:capacitor_hardened"),
+    "blazing": ("powah:crystal_blazing", "powah:capacitor_blazing"),
+    "niotic": ("powah:crystal_niotic", "powah:capacitor_niotic"),
+    "spirited": ("powah:crystal_spirited", "powah:capacitor_spirited"),
+    "nitro": ("powah:crystal_nitro", "powah:capacitor_nitro"),
+    "voltaic": (f"{MOD}:crystal_voltaic", f"{MOD}:capacitor_voltaic"),
+    "astral": (f"{MOD}:crystal_astral", f"{MOD}:capacitor_astral"),
+    "quantum": (f"{MOD}:crystal_quantum", f"{MOD}:capacitor_quantum"),
+}
+
+def generator_recipes():
+    casing = "powah:dielectric_casing"
+    paste = "powah:dielectric_paste"
+    tiny = "powah:capacitor_basic_tiny"
+    shaped("bio_generator_starter", ["lsl", "cdc", "pbp"],
+           {"l": "#minecraft:leaves", "s": "#minecraft:saplings", "c": tiny, "d": casing, "p": paste, "b": "minecraft:composter"},
+           f"{MOD}:bio_generator_starter")
+    shaped("hydro_generator_starter", ["iwi", "cdc", "ptp"],
+           {"i": "minecraft:iron_ingot", "w": "minecraft:water_bucket", "c": tiny, "d": casing, "p": paste, "t": "minecraft:piston"},
+           f"{MOD}:hydro_generator_starter")
+    for prev, tier in zip(GEN_TIERS, GEN_TIERS[1:]):
+        material, capacitor = GEN_MATERIALS[tier]
+        for kind in ("bio_generator", "hydro_generator"):
+            shaped(f"{kind}_{tier}", ["ggg", "cdc", "gfg"],
+                   {"g": material, "c": capacitor, "d": casing, "f": f"{MOD}:{kind}_{prev}"},
+                   f"{MOD}:{kind}_{tier}", keep_energy=True)
+
+def generator_loot_tables():
+    for tier in GEN_TIERS:
+        block_loot(f"bio_generator_{tier}")
+        block_loot(f"hydro_generator_{tier}")
+
+def generator_blocks():
+    return [f"{MOD}:{kind}_{tier}" for kind in ("bio_generator", "hydro_generator") for tier in GEN_TIERS]
+
+def bio_fuel_map():
+    write_json(DATA / MOD / "data_maps/item/bio_fuel.json", {"values": {
+        "#c:crops": {"energy": 4000},
+        "#c:seeds": {"energy": 1500},
+        "#minecraft:saplings": {"energy": 6000},
+        "#minecraft:leaves": {"energy": 2000},
+        "#minecraft:flowers": {"energy": 3000},
+        "minecraft:kelp": {"energy": 2000},
+        "minecraft:dried_kelp": {"energy": 2500},
+        "minecraft:dried_kelp_block": {"energy": 25000},
+        "minecraft:sugar_cane": {"energy": 3000},
+        "minecraft:cactus": {"energy": 3000},
+        "minecraft:bamboo": {"energy": 1000},
+        "minecraft:vine": {"energy": 1500},
+        "minecraft:melon_slice": {"energy": 1500},
+        "minecraft:melon": {"energy": 12000},
+        "minecraft:pumpkin": {"energy": 10000},
+        "minecraft:apple": {"energy": 3000},
+        "minecraft:sweet_berries": {"energy": 1500},
+        "minecraft:glow_berries": {"energy": 1500},
+        "minecraft:hay_block": {"energy": 40000},
+        "minecraft:wheat": {"energy": 4000},
+        "minecraft:carrot": {"energy": 4000},
+        "minecraft:potato": {"energy": 4000},
+        "minecraft:beetroot": {"energy": 4000},
+        "minecraft:nether_wart": {"energy": 4000},
+    }})
 
 def write_json(path: Path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -526,6 +725,8 @@ def lang():
         de[f"block.{MOD}.energy_discharger_{tier}"] = f"Energy Discharger ({name_de})"
     jade_lang("en_us", en)
     jade_lang("de_de", de)
+    generator_lang("en_us", en, [TIERS[t][3] for t in TIER_ORDER])
+    generator_lang("de_de", de, [TIERS[t][4] for t in TIER_ORDER])
     write_json(ASSETS / "lang/en_us.json", dict(sorted(en.items())))
     write_json(ASSETS / "lang/de_de.json", dict(sorted(de.items())))
 
@@ -539,6 +740,7 @@ def lang():
                 kind, name = key.split(".", 1)
                 out[f"{kind}.{MOD}.{name.format(tier=tier)}"] = text.format(t=tier_name)
         jade_lang(code, out)
+        generator_lang(code, out, entry["tiers"])
         write_json(ASSETS / f"lang/{code}.json", dict(sorted(out.items())))
 
 def shaped(name, pattern, key, result, count=1, keep_energy=False):
@@ -664,6 +866,7 @@ def tags():
     all_blocks = [f"{MOD}:{b}_{t}" for b in tiered_blocks for t in TIERS]
     all_blocks += [f"{MOD}:{t}_crystal_block" for t in TIERS]
     all_blocks += [f"{MOD}:lunar_panel", f"{MOD}:hybrid_panel"]
+    all_blocks += generator_blocks()
     tag("minecraft", "block", "mineable/pickaxe", all_blocks)
 
     for powah_tag, block in (("energy_cells", "energy_cell"), ("ender_cells", "ender_cell"), ("ender_gates", "ender_gate"), ("energy_cables", "energy_cable"),
@@ -746,12 +949,17 @@ def main():
     tier_textures()
     machine_textures()
     models()
+    generator_textures()
+    generator_models()
     lang()
     recipes()
+    generator_recipes()
     tags()
     loot_tables()
     machine_loot_tables()
+    generator_loot_tables()
     data_maps()
+    bio_fuel_map()
     print("fertig:", sum(1 for p in RES.rglob("*") if p.is_file()), "Dateien in", RES)
 
 if __name__ == "__main__":

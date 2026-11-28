@@ -1,0 +1,6 @@
+{
+  "parent": "advancedpowah:block/bio_generator_lit",
+  "textures": {
+    "ov": "advancedpowah:block/quantum_ov"
+  }
+}

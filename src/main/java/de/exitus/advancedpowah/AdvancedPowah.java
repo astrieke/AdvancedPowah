@@ -1,5 +1,6 @@
 package de.exitus.advancedpowah;
 
+import de.exitus.advancedpowah.generator.BioFuel;
 import de.exitus.advancedpowah.registry.ModBlockEntities;
 import de.exitus.advancedpowah.registry.ModBlocks;
 import de.exitus.advancedpowah.registry.ModItems;
@@ -14,6 +15,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.item.IEnergyContainingItem;
 import owmii.powah.lib.logistics.energy.EnergyItemHandler;
@@ -38,6 +40,7 @@ public class AdvancedPowah {
 
         modEventBus.addListener(BlockEntityTypeAddBlocksEvent.class, this::addBlocksToPowahBlockEntities);
         modEventBus.addListener(RegisterCapabilitiesEvent.class, this::registerCapabilities);
+        modEventBus.addListener(RegisterDataMapTypesEvent.class, event -> event.register(BioFuel.DATA_MAP_TYPE));
     }
 
     private void addBlocksToPowahBlockEntities(BlockEntityTypeAddBlocksEvent event) {
@@ -64,6 +67,12 @@ public class AdvancedPowah {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.LUNAR_PANEL.get(),
                 (be, side) -> be.getExternalStorage(side));
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.HYBRID_PANEL.get(),
+                (be, side) -> be.getExternalStorage(side));
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.BIO_GENERATOR.get(),
+                (be, side) -> be.getExternalStorage(side));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.BIO_GENERATOR.get(),
+                (be, side) -> be.getInventory());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.HYDRO_GENERATOR.get(),
                 (be, side) -> be.getExternalStorage(side));
 
         for (var entry : ModItems.ITEMS.getEntries()) {

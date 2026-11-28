@@ -1,6 +1,7 @@
 package de.exitus.advancedpowah.compat.jade;
 
 import de.exitus.advancedpowah.AdvancedPowah;
+import de.exitus.advancedpowah.generator.LiveGeneration;
 import de.exitus.advancedpowah.machine.MachineBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +31,9 @@ public enum GenerationProvider implements IBlockComponentProvider, IServerDataPr
         if (blockEntity instanceof ReactorPartBlockEntity part && accessor.getLevel().getBlockEntity(part.getCorePos()) instanceof ReactorBlockEntity core) {
             blockEntity = core;
         }
-        if (blockEntity instanceof MachineBlockEntity machine) {
+        if (blockEntity instanceof LiveGeneration live) {
+            data.putLong(CURRENT, live.getCurrentGeneration());
+        } else if (blockEntity instanceof MachineBlockEntity machine) {
             data.putLong(CURRENT, machine.getCurrentRate());
         } else if (blockEntity instanceof ReactorBlockEntity reactor) {
             data.putLong(CURRENT, reactor.isRunning() ? (long) reactor.calcProduction() : 0L);

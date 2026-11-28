@@ -91,5 +91,5 @@ Furnator, Magmator, Thermo Generator, Solar Panel and Reactor in the new tiers. 
 <RecipesFor id="advancedpowah:reactor_quantum" />
 </Row>
 
-Higher reactor tiers also burn more fuel than a Nitro reactor: Voltaic 2×, Astral 4×, Quantum 8× (configurable as `reactor_fuel_multiplier`). The reactor screen still shows Powah's base consumption.
+Higher reactor tiers also burn more fuel than a Nitro reactor: Voltaic 2×, Astral 4×, Quantum 8×. The reactor screen still shows Powah's base consumption.
 

@@ -14,7 +14,7 @@ item_ids:
 - **Lunar Panel:** generates **1,200 FE/t** at night while it can see the sky.
 - **Hybrid Panel:** generates **2,000 FE/t** by day and by night while it can see the sky. Weather does not matter.
 
-Both are connected from below, like a Solar Panel, and do not work in dimensions without a sky. Generation can be changed in the config (`machines.lunar_panel_generation`, `machines.hybrid_panel_generation`).
+Both are connected from below, like a Solar Panel, and do not work in dimensions without a sky.
 
 | | Capacity | Max I/O |
 |---|---|---|

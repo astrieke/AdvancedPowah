@@ -2,6 +2,7 @@ package de.exitus.advancedpowah.registry;
 
 import de.exitus.advancedpowah.AdvancedPowah;
 import de.exitus.advancedpowah.AdvancedTier;
+import de.exitus.advancedpowah.generator.GeneratorTier;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +30,12 @@ public final class ModTabs {
                     }
                     output.accept(ModBlocks.LUNAR_PANEL.get());
                     output.accept(ModBlocks.HYBRID_PANEL.get());
+                    for (GeneratorTier tier : GeneratorTier.values()) {
+                        output.accept(ModBlocks.BIO_GENERATOR.get(tier).get());
+                    }
+                    for (GeneratorTier tier : GeneratorTier.values()) {
+                        output.accept(ModBlocks.HYDRO_GENERATOR.get(tier).get());
+                    }
                 })
                 .build());
     }

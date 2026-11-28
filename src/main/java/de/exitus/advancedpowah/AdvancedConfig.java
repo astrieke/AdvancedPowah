@@ -15,19 +15,13 @@ public final class AdvancedConfig {
 
     public static final ModConfigSpec.LongValue LUNAR_PANEL_GENERATION;
     public static final ModConfigSpec.LongValue HYBRID_PANEL_GENERATION;
+    public static final ModConfigSpec.DoubleValue BIO_GENERATION_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue HYDRO_GENERATION_MULTIPLIER;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
-        builder.comment(
-                "Scaling of the new tiers. For comparison: Nitro uses scale = 2000 and passive_scale = 100 in Powah.",
-                "All values are derived from these with Powah's own formulas:",
-                "  Energy Cell/Battery/Hopper/Transmitter: capacity = scale * 1,000,000 FE, transfer = scale * 1,000 FE/t",
-                "  Cable = scale * 500 FE/t, Ender Cell = scale * 1,000 FE/t, Energizing Rod = scale * 100 FE/t",
-                "  Furnator/Magmator = scale * 20 FE/t, Reactor = scale * 250 FE/t",
-                "  Solar Panel/Thermo Generator = passive_scale * 20 FE/t",
-                "reactor_fuel_multiplier: fuel consumption of the reactor compared to a Nitro reactor (1.0 = same as Nitro).")
-                .push("tiers");
+        builder.push("tiers");
         for (AdvancedTier tier : AdvancedTier.values()) {
             builder.push(tier.id());
             SCALE.put(tier, builder.defineInRange("scale", tier.defaultScale(), 1L, MAX_SCALE));
@@ -40,11 +34,13 @@ public final class AdvancedConfig {
 
         builder.push("machines");
         LUNAR_PANEL_GENERATION = builder
-                .comment("FE/t the Lunar Panel generates at night under open sky.")
                 .defineInRange("lunar_panel_generation", 1_200L, 1L, 1_000_000_000L);
         HYBRID_PANEL_GENERATION = builder
-                .comment("FE/t the Hybrid Panel generates by day and by night under open sky.")
                 .defineInRange("hybrid_panel_generation", 2_000L, 1L, 1_000_000_000L);
+        BIO_GENERATION_MULTIPLIER = builder
+                .defineInRange("bio_generation_multiplier", 1.0D, 0.01D, 100.0D);
+        HYDRO_GENERATION_MULTIPLIER = builder
+                .defineInRange("hydro_generation_multiplier", 1.5D, 0.01D, 100.0D);
         builder.pop();
 
         SPEC = builder.build();

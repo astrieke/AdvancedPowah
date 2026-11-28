@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "#minecraft:leaves",
+    "s": "#minecraft:saplings",
+    "c": "powah:capacitor_basic_tiny",
+    "d": "powah:dielectric_casing",
+    "p": "powah:dielectric_paste",
+    "b": "minecraft:composter"
+  },
+  "pattern": [
+    "lsl",
+    "cdc",
+    "pbp"
+  ],
+  "result": {
+    "id": "advancedpowah:bio_generator_starter"
+  }
+}

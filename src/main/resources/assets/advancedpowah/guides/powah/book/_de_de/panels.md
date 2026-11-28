@@ -14,7 +14,7 @@ item_ids:
 - **Mondpanel:** erzeugt nachts **1.200 FE/t**, solange es den Himmel sieht.
 - **Hybridpanel:** erzeugt bei Tag und Nacht **2.000 FE/t**, solange es den Himmel sieht. Das Wetter spielt keine Rolle.
 
-Beide werden wie ein Solarpanel von unten angeschlossen und funktionieren nicht in Dimensionen ohne Himmel. Die Erzeugung lässt sich in der Config ändern (`machines.lunar_panel_generation`, `machines.hybrid_panel_generation`).
+Beide werden wie ein Solarpanel von unten angeschlossen und funktionieren nicht in Dimensionen ohne Himmel.
 
 | | Kapazität | Max. Ein/Aus |
 |---|---|---|

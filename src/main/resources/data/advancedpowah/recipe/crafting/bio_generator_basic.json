@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "minecraft:iron_ingot",
+    "c": "powah:capacitor_basic",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:bio_generator_starter"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:bio_generator_basic"
+  }
+}

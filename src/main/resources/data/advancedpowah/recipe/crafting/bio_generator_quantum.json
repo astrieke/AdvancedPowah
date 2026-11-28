@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "advancedpowah:crystal_quantum",
+    "c": "advancedpowah:capacitor_quantum",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:bio_generator_astral"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:bio_generator_quantum"
+  }
+}

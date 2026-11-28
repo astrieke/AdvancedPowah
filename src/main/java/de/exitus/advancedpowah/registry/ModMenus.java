@@ -1,6 +1,8 @@
 package de.exitus.advancedpowah.registry;
 
 import de.exitus.advancedpowah.AdvancedPowah;
+import de.exitus.advancedpowah.generator.BioGeneratorMenu;
+import de.exitus.advancedpowah.generator.HydroGeneratorMenu;
 import de.exitus.advancedpowah.machine.MachineMenu;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +15,10 @@ public final class ModMenus {
 
     public static final Supplier<MenuType<MachineMenu>> MACHINE = MENUS.register("machine",
             () -> IMenuTypeExtension.create(MachineMenu::create));
+    public static final Supplier<MenuType<BioGeneratorMenu>> BIO_GENERATOR = MENUS.register("bio_generator",
+            () -> IMenuTypeExtension.create(BioGeneratorMenu::create));
+    public static final Supplier<MenuType<HydroGeneratorMenu>> HYDRO_GENERATOR = MENUS.register("hydro_generator",
+            () -> IMenuTypeExtension.create(HydroGeneratorMenu::create));
 
     private ModMenus() {
     }

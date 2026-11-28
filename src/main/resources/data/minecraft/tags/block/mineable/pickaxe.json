@@ -43,6 +43,26 @@
     "advancedpowah:astral_crystal_block",
     "advancedpowah:quantum_crystal_block",
     "advancedpowah:lunar_panel",
-    "advancedpowah:hybrid_panel"
+    "advancedpowah:hybrid_panel",
+    "advancedpowah:bio_generator_starter",
+    "advancedpowah:bio_generator_basic",
+    "advancedpowah:bio_generator_hardened",
+    "advancedpowah:bio_generator_blazing",
+    "advancedpowah:bio_generator_niotic",
+    "advancedpowah:bio_generator_spirited",
+    "advancedpowah:bio_generator_nitro",
+    "advancedpowah:bio_generator_voltaic",
+    "advancedpowah:bio_generator_astral",
+    "advancedpowah:bio_generator_quantum",
+    "advancedpowah:hydro_generator_starter",
+    "advancedpowah:hydro_generator_basic",
+    "advancedpowah:hydro_generator_hardened",
+    "advancedpowah:hydro_generator_blazing",
+    "advancedpowah:hydro_generator_niotic",
+    "advancedpowah:hydro_generator_spirited",
+    "advancedpowah:hydro_generator_nitro",
+    "advancedpowah:hydro_generator_voltaic",
+    "advancedpowah:hydro_generator_astral",
+    "advancedpowah:hydro_generator_quantum"
   ]
 }

@@ -5,6 +5,8 @@ import de.exitus.advancedpowah.block.AdvancedMagmatorBlock;
 import de.exitus.advancedpowah.block.AdvancedReactorBlock;
 import de.exitus.advancedpowah.block.AdvancedSolarBlock;
 import de.exitus.advancedpowah.block.AdvancedThermoBlock;
+import de.exitus.advancedpowah.generator.BioGeneratorBlock;
+import de.exitus.advancedpowah.generator.HydroGeneratorBlock;
 import de.exitus.advancedpowah.machine.MachineBlock;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
@@ -21,7 +23,9 @@ public class AdvancedPowahJadePlugin implements IWailaPlugin {
             AdvancedMagmatorBlock.class,
             AdvancedThermoBlock.class,
             AdvancedSolarBlock.class,
-            AdvancedReactorBlock.class);
+            AdvancedReactorBlock.class,
+            BioGeneratorBlock.class,
+            HydroGeneratorBlock.class);
 
     @Override
     public void register(IWailaCommonRegistration registration) {

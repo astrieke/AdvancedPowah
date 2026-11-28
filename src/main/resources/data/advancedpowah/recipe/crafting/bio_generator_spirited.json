@@ -1,0 +1,18 @@
+{
+  "type": "advancedpowah:energy_shaped",
+  "category": "misc",
+  "key": {
+    "g": "powah:crystal_spirited",
+    "c": "powah:capacitor_spirited",
+    "d": "powah:dielectric_casing",
+    "f": "advancedpowah:bio_generator_niotic"
+  },
+  "pattern": [
+    "ggg",
+    "cdc",
+    "gfg"
+  ],
+  "result": {
+    "id": "advancedpowah:bio_generator_spirited"
+  }
+}
