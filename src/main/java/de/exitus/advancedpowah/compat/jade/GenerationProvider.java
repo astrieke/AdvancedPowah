@@ -18,7 +18,7 @@ import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 
-public enum GenerationProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum GenerationProvider implements IServerDataProvider<BlockAccessor> {
     INSTANCE;
 
     private static final Identifier UID = AdvancedPowah.id("generation");
@@ -43,24 +43,33 @@ public enum GenerationProvider implements IBlockComponentProvider, IServerDataPr
     }
 
     @Override
-    public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        CompoundTag data = accessor.getServerData();
-        if (data.contains(CURRENT)) {
-            tooltip.add(line(Component.translatable("info.lollipop.generates"), data.getLongOr(CURRENT, 0L)));
-        } else if (data.contains(MAX)) {
-            tooltip.add(line(Component.translatable("jade.advancedpowah.max_generation"), data.getLongOr(MAX, 0L)));
-        }
-    }
-
-    private static Component line(Component label, long rate) {
-        return label.copy()
-                .withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(": "))
-                .append(Component.translatable("info.lollipop.fe.pet.tick", Util.numFormat(rate)).withStyle(ChatFormatting.WHITE));
-    }
-
-    @Override
     public Identifier getUid() {
         return UID;
+    }
+
+    public enum Client implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            CompoundTag data = accessor.getServerData();
+            if (data.contains(CURRENT)) {
+                tooltip.add(line(Component.translatable("info.lollipop.generates"), data.getLongOr(CURRENT, 0L)));
+            } else if (data.contains(MAX)) {
+                tooltip.add(line(Component.translatable("jade.advancedpowah.max_generation"), data.getLongOr(MAX, 0L)));
+            }
+        }
+
+        private static Component line(Component label, long rate) {
+            return label.copy()
+                    .withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(": "))
+                    .append(Component.translatable("info.lollipop.fe.pet.tick", Util.numFormat(rate)).withStyle(ChatFormatting.WHITE));
+        }
+
+        @Override
+        public Identifier getUid() {
+            return UID;
+        }
     }
 }

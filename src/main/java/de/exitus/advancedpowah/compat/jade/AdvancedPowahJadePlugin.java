@@ -37,7 +37,7 @@ public class AdvancedPowahJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         for (Class<? extends Block> block : GENERATORS) {
-            registration.registerBlockComponent(GenerationProvider.INSTANCE, block);
+            registration.registerBlockComponent(GenerationProvider.Client.INSTANCE, block);
         }
     }
 }
